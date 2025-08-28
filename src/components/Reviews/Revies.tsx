@@ -1,10 +1,26 @@
 import React from "react";
 import { useOutletContext } from "react-router-dom";
-import Icon from "../Icon/Icon.jsx";
+import Icon from "../Icon/Icon";
 import styles from "./Reviews.module.css";
 
-const Reviews = () => {
-  const { truck } = useOutletContext();
+interface Review {
+  reviewer_name: string;
+  reviewer_rating: number;
+  comment: string;
+  [key: string]: any;
+}
+
+interface Truck {
+  reviews: Review[];
+  [key: string]: any;
+}
+
+interface OutletContext {
+  truck: Truck;
+}
+
+const Reviews: React.FC = () => {
+  const { truck } = useOutletContext<OutletContext>();
   const { reviews } = truck;
 
   return (

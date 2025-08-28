@@ -4,13 +4,12 @@ import styles from "./HomePage.module.css";
 import home1x from "/public/img/home-1x.jpg";
 import home2x from "/public/img/home-2x.jpg";
 
-const HomePage = () => {
+const HomePage: React.FC = () => {
   return (
     <section
       className="hero"
       style={{
         backgroundImage: `image-set(url(${home1x}) 1x, url(${home2x}) 2x)`,
-        alt: "travel truck",
         backgroundRepeat: "no-repeat",
         backgroundPosition: "top center",
         backgroundSize: "cover",

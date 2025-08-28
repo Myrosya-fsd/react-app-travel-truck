@@ -1,8 +1,20 @@
-import sprite from "../../../public/img/sprite.svg";
 import React from "react";
+import sprite from "../../../public/img/sprite.svg";
 import styles from "./Icon.module.css";
 
-const Icon = React.memo(
+export type IconProps = {
+  iconName: string,
+  width?: number,
+  height?: number,
+  className?: string,
+  ariaLabel?: string,
+  role?: string,
+  onClick?: () => void,
+  isActive?: boolean,
+  iconType?: "fill" | "stroke",
+};
+
+const Icon: React.FC<IconProps> = React.memo(
   ({
     iconName,
     width = 24,
@@ -12,16 +24,19 @@ const Icon = React.memo(
     role = "img",
     onClick,
     isActive = false,
+    iconType = "fill",
   }) => {
     const handleClick = () => {
-      if (onClick) {
-        onClick();
-      }
+      if (onClick) onClick();
     };
+
     return (
       <svg
-        className={`${styles[className]}
-          ${isActive ? styles["isActive"] : null}`}
+        className={`
+          ${className ? styles[className] : ""} 
+          ${isActive ? styles.isActive : ""} 
+          ${iconType === "stroke" ? styles.stroke : styles.fill}
+        `}
         width={width}
         height={height}
         role={role}
@@ -38,5 +53,4 @@ const Icon = React.memo(
 );
 
 Icon.displayName = "Icon";
-
 export default Icon;

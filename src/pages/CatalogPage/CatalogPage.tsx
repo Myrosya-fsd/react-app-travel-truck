@@ -1,7 +1,7 @@
 import React from "react";
-import CatalogList from "../../components/CatalogList/CatalogList.jsx";
+import CatalogList from "../../components/CatalogList/CatalogList";
 
-const CatalogPage = () => {
+const CatalogPage: React.FC = () => {
   return (
     <>
       <CatalogList />

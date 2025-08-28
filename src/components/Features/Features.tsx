@@ -1,10 +1,43 @@
 import React from "react";
 import { useOutletContext } from "react-router-dom";
-import Icon from "../Icon/Icon.jsx";
+import Icon from "../Icon/Icon";
 import styles from "./Features.module.css";
 
-const Features = () => {
-  const { truck } = useOutletContext();
+interface Truck {
+  form: string;
+  length: string;
+  width: string;
+  height: string;
+  tank: string;
+  consumption: string;
+  transmission: string;
+  AC?: boolean;
+  kitchen?: boolean;
+  radio?: boolean;
+  TV?: boolean;
+  refrigerator?: boolean;
+  microwave?: boolean;
+  gas?: boolean;
+  water?: boolean;
+  bathroom?: boolean;
+  [key: string]: any;
+}
+
+interface OutletContext {
+  truck: Truck;
+}
+
+interface FeatureItem {
+  key: string;
+  value: boolean | string | undefined;
+  label: string;
+  icon: string;
+  iconType: "fill" | "stroke";
+}
+
+const Features: React.FC = () => {
+  const { truck } = useOutletContext<OutletContext>();
+
   const {
     form,
     length,
@@ -24,37 +57,65 @@ const Features = () => {
     bathroom,
   } = truck;
 
-  const featuresList = [
+  const featuresList: FeatureItem[] = [
     {
       key: "transmission",
       value: transmission === "automatic",
       label: "Automatic",
       icon: "icon-diagram",
+      iconType: "fill",
     },
-    { key: "AC", value: AC, label: "AC", icon: "icon-wind" },
-    { key: "kitchen", value: kitchen, label: "Kitchen", icon: "icon-cup-hot" },
-    { key: "radio", value: radio, label: "Radio", icon: "icon-Vector" },
-    { key: "TV", value: TV, label: "TV", icon: "icon-tv" },
+    { key: "AC", value: AC, label: "AC", icon: "icon-wind", iconType: "fill" },
+    {
+      key: "kitchen",
+      value: kitchen,
+      label: "Kitchen",
+      icon: "icon-cup-hot",
+      iconType: "fill",
+    },
+    {
+      key: "radio",
+      value: radio,
+      label: "Radio",
+      icon: "icon-Vector",
+      iconType: "fill",
+    },
+    { key: "TV", value: TV, label: "TV", icon: "icon-tv", iconType: "fill" },
     {
       key: "bathroom",
       value: bathroom,
       label: "Bathroom",
       icon: "icon-shower",
+      iconType: "fill",
     },
     {
       key: "refrigerator",
       value: refrigerator,
       label: "Refrigerator",
       icon: "icon-fridge",
+      iconType: "fill",
     },
     {
       key: "microwave",
       value: microwave,
       label: "Microwave",
       icon: "icon-microwave",
+      iconType: "stroke",
     },
-    { key: "gas", value: gas, label: "Gas", icon: "icon-stove" },
-    { key: "water", value: water, label: "Water", icon: "icon-water" },
+    {
+      key: "gas",
+      value: gas,
+      label: "Gas",
+      icon: "icon-stove",
+      iconType: "stroke",
+    },
+    {
+      key: "water",
+      value: water,
+      label: "Water",
+      icon: "icon-water",
+      iconType: "stroke",
+    },
   ];
 
   return (
@@ -64,11 +125,17 @@ const Features = () => {
           .filter((item) => item.value)
           .map((item) => (
             <li key={item.key} className={styles.iconText}>
-              <Icon iconName={item.icon} width={20} height={20} />
+              <Icon
+                iconName={item.icon}
+                width={20}
+                height={20}
+                iconType={item.iconType}
+              />
               {item.label}
             </li>
           ))}
       </ul>
+
       <div>
         <h3 className={styles.featuresTitle}>Vehicle details</h3>
         <hr className={styles.typeDivider} />

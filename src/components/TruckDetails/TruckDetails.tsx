@@ -1,16 +1,41 @@
 import React, { useEffect, useState } from "react";
+import type { FormEvent } from "react";
 import { useParams, NavLink, Outlet } from "react-router-dom";
 import axios from "axios";
-import Icon from "../Icon/Icon.jsx";
+import Icon from "../Icon/Icon";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import styles from "./TruckDetails.module.css";
 
-const TruckDetails = () => {
-  const { id } = useParams();
-  const [truck, setTruck] = useState(null);
+interface GalleryItem {
+  thumb: string;
+  [key: string]: any;
+}
+
+interface Review {
+  reviewer_name: string;
+  reviewer_rating: number;
+  comment: string;
+  [key: string]: any;
+}
+
+interface Truck {
+  id: string | number;
+  name: string;
+  price: number;
+  rating: number;
+  location: string;
+  description: string;
+  gallery: GalleryItem[];
+  reviews?: Review[];
+  [key: string]: any;
+}
+
+const TruckDetails: React.FC = () => {
+  const { id } = useParams<{ id: string }>();
+  const [truck, setTruck] = useState<Truck | null>(null);
   const [loading, setLoading] = useState(true);
-  const [dateInput, setDateInput] = useState(null);
+  const [dateInput, setDateInput] = useState<Date | null>(null);
 
   const [nameInput, setNameInput] = useState("");
   const [emailInput, setEmailInput] = useState("");
@@ -18,8 +43,10 @@ const TruckDetails = () => {
 
   useEffect(() => {
     setLoading(true);
+    if (!id) return;
+
     axios
-      .get(`https://66b1f8e71ca8ad33d4f5f63e.mockapi.io/campers/${id}`)
+      .get<Truck>(`https://66b1f8e71ca8ad33d4f5f63e.mockapi.io/campers/${id}`)
       .then((res) => setTruck(res.data))
       .catch((err) => console.error("Error fetching data:", err))
       .finally(() => setLoading(false));
@@ -30,7 +57,7 @@ const TruckDetails = () => {
 
   const { gallery, name, price, rating, location, description } = truck;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     const formData = {
@@ -45,7 +72,7 @@ const TruckDetails = () => {
 
     setNameInput("");
     setEmailInput("");
-    setDateInput("");
+    setDateInput(null);
     setCommentInput("");
   };
 
@@ -75,6 +102,7 @@ const TruckDetails = () => {
         <div className={styles.informPrice}>
           <span className={styles.price}>€{price.toFixed(2)}</span>
         </div>
+
         <div className={styles.gallery}>
           {gallery?.map((img, index) => (
             <img
@@ -138,7 +166,7 @@ const TruckDetails = () => {
             />
             <DatePicker
               selected={dateInput}
-              onChange={(date) => setDateInput(date)}
+              onChange={(date: Date | null) => setDateInput(date)}
               placeholderText="Booking date*"
               className={styles.contactBlockInput}
               dateFormat="dd/MM/yyyy"
@@ -148,7 +176,7 @@ const TruckDetails = () => {
               placeholder="Comment"
               value={commentInput}
               onChange={(e) => setCommentInput(e.target.value)}
-            ></textarea>
+            />
             <button className={styles.btn} type="submit">
               Send
             </button>

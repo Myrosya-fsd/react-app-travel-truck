@@ -1,15 +1,14 @@
 import React, { Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
-import Header from "../Header/Header.jsx";
-import HomePage from "../../pages/HomePage/HomePage.jsx";
-import CatalogPage from "../../pages/CatalogPage/CatalogPage.jsx";
-import TruckDetailsPage from "../../pages/TruckDetailsPage/TruckDetailsPage.jsx";
-import Features from "../Features/Features.jsx";
-import Reviews from "../Reviews/Revies.jsx";
+import Header from "../Header/Header";
+import Features from "../Features/Features";
+import HomePage from "../../pages/HomePage/HomePage";
+import CatalogPage from "../../pages/CatalogPage/CatalogPage";
+import TruckDetailsPage from "../../pages/TruckDetailsPage/TruckDetailsPage";
+import NotFoundPage from "../../pages/NotFoundPage/NotFoundPage";
+import Reviews from "../Reviews/Revies";
 
-import NotFoundPage from "../../pages/NotFoundPage/NotFoundPage.jsx";
-
-function App() {
+const App: React.FC = () => {
   return (
     <Suspense fallback={<div>Loading...</div>}>
       <Header />
@@ -25,6 +24,6 @@ function App() {
       </Routes>
     </Suspense>
   );
-}
+};
 
 export default App;

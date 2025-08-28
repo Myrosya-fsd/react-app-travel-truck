@@ -1,24 +1,106 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 import styles from "./CatalogItem.module.css";
-import Icon from "../Icon/Icon.jsx";
+import Icon from "../Icon/Icon";
 
-const CatalogItem = ({ data }) => {
+interface GalleryItem {
+  thumb: string;
+  [key: string]: any;
+}
+
+interface Review {
+  id: string | number;
+  comment: string;
+  rating: number;
+}
+
+interface CatalogItemData {
+  id: string | number;
+  gallery: GalleryItem[];
+  name: string;
+  price: number;
+  rating: number;
+  location: string;
+  description: string;
+  reviews: Review[];
+  transmission: string;
+  engine: string;
+  kitchen?: boolean;
+  AC?: boolean;
+  bathroom?: boolean;
+}
+
+interface CatalogItemProps {
+  data: CatalogItemData;
+}
+
+interface Feature {
+  key: string;
+  value: boolean | string;
+  label: string;
+  icon: string;
+  iconType: "fill" | "stroke";
+}
+
+const CatalogItem: React.FC<CatalogItemProps> = ({ data }) => {
   const { gallery, name, price, rating, location, description, id } = data;
-  const navigate = useNavigate();
+
   const [isLiked, setIsLiked] = useState(false);
 
+  const { transmission, engine, kitchen, AC, bathroom } = data;
+
+  const featuresList: Feature[] = [
+    {
+      key: "transmission",
+      value: transmission === "automatic",
+      label: "Automatic",
+      icon: "icon-diagram",
+      iconType: "fill",
+    },
+    {
+      key: "engine",
+      value: !!engine,
+      label: engine.charAt(0).toUpperCase() + engine.slice(1),
+      icon: "icon-engine",
+      iconType: "fill",
+    },
+    {
+      key: "kitchen",
+      value: !!kitchen,
+      label: "Kitchen",
+      icon: "icon-cup-hot",
+      iconType: "fill",
+    },
+    {
+      key: "AC",
+      value: !!AC,
+      label: "AC",
+      icon: "icon-wind",
+      iconType: "fill",
+    },
+    {
+      key: "bathroom",
+      value: !!bathroom,
+      label: "Bathroom",
+      icon: "icon-shower",
+      iconType: "fill",
+    },
+  ];
+
   useEffect(() => {
-    const savedFavorites = JSON.parse(localStorage.getItem("favorites")) || [];
+    const savedFavorites: (string | number)[] = JSON.parse(
+      localStorage.getItem("favorites") || "[]"
+    );
     if (savedFavorites.includes(id)) {
       setIsLiked(true);
     }
   }, [id]);
 
   const handleLikeClick = () => {
-    const savedFavorites = JSON.parse(localStorage.getItem("favorites")) || [];
+    const savedFavorites: (string | number)[] = JSON.parse(
+      localStorage.getItem("favorites") || "[]"
+    );
 
-    let updatedFavorites;
+    let updatedFavorites: (string | number)[];
     if (isLiked) {
       updatedFavorites = savedFavorites.filter((favId) => favId !== id);
     } else {
@@ -37,7 +119,7 @@ const CatalogItem = ({ data }) => {
     <div className={styles.catalogItem}>
       <img
         className={styles.catalogItem__image}
-        src={gallery[0].thumb}
+        src={gallery[0]?.thumb}
         alt={name}
         onClick={handleShowMore}
         style={{ cursor: "pointer" }}
@@ -82,25 +164,20 @@ const CatalogItem = ({ data }) => {
             : description}
         </p>
 
-        <ul className={styles.catalogItem__features}>
-          <li className={styles.iconText}>
-            <Icon iconName="icon-diagram" width={20} height={20} />
-            Automatic
-          </li>
-          <li className={styles.iconText}>
-            <Icon iconName="icon-engine" width={20} height={20} />
-            Petrol
-          </li>
-          <li className={styles.iconText}>
-            <Icon iconName="icon-cup-hot" width={20} height={20} />
-            Kitchen
-          </li>
-          <div className={styles.fullRow}>
-            <li className={styles.iconText}>
-              <Icon iconName="icon-wind" width={20} height={20} />
-              AC
-            </li>
-          </div>
+        <ul className={styles.catalog_Item}>
+          {featuresList
+            .filter((item) => item.value)
+            .map((item) => (
+              <li key={item.key} className={styles.iconText}>
+                <Icon
+                  iconName={item.icon}
+                  width={20}
+                  height={20}
+                  iconType={item.iconType}
+                />
+                {item.label}
+              </li>
+            ))}
         </ul>
 
         <button className={styles.Btn} onClick={handleShowMore}>

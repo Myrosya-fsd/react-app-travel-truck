@@ -1,10 +1,23 @@
 import React, { useState } from "react";
-import Icon from "../Icon/Icon.jsx";
+import Icon from "../Icon/Icon";
 import styles from "./CatalogList.module.css";
 
-const VehicleFilters = ({ onSearch }) => {
-  const [activeEquipments, setActiveEquipments] = useState([]);
-  const [activeVehicleTypes, setActiveVehicleTypes] = useState([]);
+export interface VehicleFiltersProps {
+  onSearch: (params?: {
+    equipments?: string[];
+    vehicleTypes?: string[];
+  }) => void;
+  onEquipmentChange?: (value: string[] | null) => void;
+  onTypeChange?: (value: string[] | null) => void;
+}
+
+const VehicleFilters: React.FC<VehicleFiltersProps> = ({
+  onSearch,
+  onEquipmentChange,
+  onTypeChange,
+}) => {
+  const [activeEquipments, setActiveEquipments] = useState<string[]>([]);
+  const [activeVehicleTypes, setActiveVehicleTypes] = useState<string[]>([]);
 
   const equipmentItems = [
     { id: "AC", icon: "icon-wind", label: "AC" },
@@ -20,16 +33,20 @@ const VehicleFilters = ({ onSearch }) => {
     { id: "alcove", icon: "icon-grid-1x2", label: "Alcove" },
   ];
 
-  const toggleEquipment = (id) => {
-    setActiveEquipments((prev) =>
-      prev.includes(id) ? prev.filter((eq) => eq !== id) : [...prev, id]
-    );
+  const toggleEquipment = (id: string) => {
+    const updated = activeEquipments.includes(id)
+      ? activeEquipments.filter((eq) => eq !== id)
+      : [...activeEquipments, id];
+    setActiveEquipments(updated);
+    onEquipmentChange?.(updated);
   };
 
-  const toggleVehicleType = (id) => {
-    setActiveVehicleTypes((prev) =>
-      prev.includes(id) ? prev.filter((vt) => vt !== id) : [...prev, id]
-    );
+  const toggleVehicleType = (id: string) => {
+    const updated = activeVehicleTypes.includes(id)
+      ? activeVehicleTypes.filter((vt) => vt !== id)
+      : [...activeVehicleTypes, id];
+    setActiveVehicleTypes(updated);
+    onTypeChange?.(updated);
   };
 
   const handleSearchClick = () => {

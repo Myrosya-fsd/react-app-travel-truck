@@ -2,16 +2,16 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "./NotFoundPage.module.css";
 
-const NotFoundPage = () => {
+const NotFoundPage: React.FC = () => {
   const navigate = useNavigate();
 
-  const goBack = () => {
-    navigate(-1); // повертає на попередню сторінку
+  const goBack = (): void => {
+    navigate(-1);
   };
 
   return (
     <main className={styles.mainContainer}>
-      <h2 className={styles.title}>No found...</h2>
+      <h2 className={styles.title}>Not found...</h2>
       <button className={styles.goBackBtn} onClick={goBack}>
         Go Back
       </button>

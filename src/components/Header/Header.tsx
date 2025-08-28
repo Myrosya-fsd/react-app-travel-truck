@@ -1,10 +1,11 @@
 import React from "react";
 import styles from "./Header.module.css";
 import { NavLink } from "react-router-dom";
+import type { NavLinkProps } from "react-router-dom";
 import logo from "/public/img/Logo.svg";
 
-const Header = () => {
-  const setActiveClass = ({ isActive }) =>
+const Header: React.FC = () => {
+  const setActiveClass: NavLinkProps["className"] = ({ isActive }) =>
     isActive ? `${styles.link} ${styles.active}` : styles.link;
 
   return (
